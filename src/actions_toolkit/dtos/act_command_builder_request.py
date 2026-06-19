@@ -7,6 +7,6 @@ class ActCommandBuilderRequest:
     workflow: str | None = None
     job: str | None = None
     event: str | None = None
-    inputs: list[str] = field(default_factory=list)
-    secrets: list[str] = field(default_factory=list)
-    extra_args: list[str] = field(default_factory=list)
+    inputs: list[str] = field(default_factory=list[str])
+    secrets: list[str] = field(default_factory=list[str])
+    extra_args: list[str] = field(default_factory=list[str])

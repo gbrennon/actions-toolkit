@@ -1,5 +1,8 @@
 from dataclasses import dataclass
 
+from actions_toolkit.dtos.job_result import JobResult
+from actions_toolkit.dtos.step_failure import StepFailure
+
 
 @dataclass
 class SummaryRendererRequest:
