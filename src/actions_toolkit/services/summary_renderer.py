@@ -44,7 +44,7 @@ class SummaryRenderer:
         return "\n".join(
             [
                 f"{self.BLUE}╔{box_line}╗{self.NC}",
-                f"{self.BLUE}║        ACT WORKFLOW EXECUTION SUMMARY                ║{self.NC}",
+                f"{self.BLUE}║        ACT WORKFLOW EXECUTION SUMMARY         ║{self.NC}",
                 f"{self.BLUE}╚{box_line}╝{self.NC}",
             ]
         )

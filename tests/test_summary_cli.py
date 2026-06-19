@@ -5,7 +5,6 @@ from pathlib import Path
 
 from actions_toolkit.presentation.summary_cli import SummaryCli
 
-
 SAMPLE_LOG = """\
 [Lint]   🐳  docker exec cmd=[node --version] user= workdir=
 [Lint]   | v22.0.0
@@ -123,7 +122,7 @@ class _StringIO:
     def close(self) -> None:
         pass
 
-    def __enter__(self) -> "_StringIO":
+    def __enter__(self) -> _StringIO:
         return self
 
     def __exit__(self, *args: object) -> None:
