@@ -20,4 +20,87 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.1.0",
     "pytest-cov>=7.1.0",
+    "ruff>=0.7.1",
+    "pyright>=1.1.390",
+    "pre-commit>=4.0.0",
 ]
+
+[tool.ruff]
+line-length = 90
+lint.select = ["E", "F", "I", "B", "C4", "UP"]
+lint.fixable = ["I", "B", "C4", "UP"]
+
+
+[tool.coverage.run]
+omit = ["*/__init__.py"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-v --cov=actions_toolkit --cov-report=term-missing --cov-fail-under=90"
+testpaths = ["tests"]
+
+[tool.pyright]
+strict = true
+typeCheckingMode = "strict"
+reportMissingTypeStubs = true
+reportUnboundVariable = true
+reportGeneralTypeIssues = true
+reportOptionalMemberAccess = true
+reportOptionalSubscript = true
+reportOptionalOperand = true
+reportOptionalContextManager = true
+reportUntypedBaseClass = true
+reportUntypedClassDecorator = true
+reportUntypedNamespaceObject = true
+reportUntypedFunctionDecorator = true
+reportUntypedPropertyDecorator = true
+reportUntypedClassVariable = true
+reportInconsistentConstructor = true
+reportIncompatibleMethodOverride = true
+reportIncompatibleVariableOverride = true
+reportIncompatibleReturnValue = true
+reportIncompatibleReturnType = true
+reportIncompatibleCall = true
+reportIncompatibleArgument = true
+reportIncompatibleAssignment = true
+reportIncompatibleMember = true
+reportIncompatibleIndexer = true
+reportIncompatibleProperty = true
+reportIncompatibleAttribute = true
+reportIncompatiblyUninheritableType = true
+reportInaccurateReturnType = true
+reportInvalidTypeArguments = true
+reportInvalidTypeFormInIndex = true
+reportInvalidStringEscapeSequence = true
+reportInvalidStubStatement = true
+reportInvalidCast = true
+reportUnusedImport = true
+reportUnusedClass = true
+reportUnusedFunction = true
+reportUnusedVariable = true
+reportDuplicateImport = true
+reportCallInDefaultInitializer = true
+reportPrivateImportUsage = true
+reportPrivateUsage = true
+reportConstantRedefinition = true
+reportDeprecated = true
+reportUnnecessaryComparison = true
+reportUnnecessaryContains = true
+reportUnnecessaryIsInstance = true
+
+defaultIgnoreComment = true
+includeFileExtensions = [".py", ".pyi"]
+
+[tool.pre-commit]
+repos = [
+    { "repo" = "local", "hooks" = [ { "id" = "ruff", "name" = "ruff", "entry" = "ruff check", "language" = "system", "types" = ["python"], "args" = ["--fix", "--show-fixes"] }, { "id" = "ruff-format", "name" = "ruff-format", "entry" = "ruff format", "language" = "system", "types" = ["python"] } ] } ]
+
+# The pre-push hooks should be in the git hooks directory, not in pyproject.toml
+# pre-push commands:
+#   - pytest --cov=actions_toolkit --cov-report=term-missing --cov-fail-under=90 -v
+#   - pyright
+#   - ruff check --line-length=90
+#   - ruff format --check
+
+[tool.uv.sources]
+avalue = { git = "https://github.com/a-b-street/abstreet", rev = "main" }
