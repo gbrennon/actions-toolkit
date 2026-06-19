@@ -1,4 +1,5 @@
 import re
+from collections.abc import Sequence
 
 from actions_toolkit.dtos.summary_dtos import (
     ActLogParserRequest,
@@ -41,7 +42,7 @@ class ActLogParser:
         step_failures = self._parse_step_failures(lines)
         return ActLogParserResponse(jobs=jobs, step_failures=step_failures)
 
-    def _parse_jobs(self, lines: list[str]) -> tuple[list[JobResult], list[str]]:
+    def _parse_jobs(self, lines: Sequence[str]) -> tuple[list[JobResult], list[str]]:
         job_status: dict[str, str] = {}
         job_order: list[str] = []
 
@@ -66,7 +67,7 @@ class ActLogParser:
         return jobs, job_order
 
     def _parse_step_failures(
-        self, lines: list[str], buf_max: int = 40
+        self, lines: Sequence[str], buf_max: int = 40
     ) -> list[StepFailure]:
         result: list[StepFailure] = []
         context_buf: list[str] = []
@@ -137,7 +138,7 @@ class ActLogParser:
         return step_name
 
     def _scan_context_backwards(
-        self, context_buf: list[str], current_job: str, start_idx: int
+        self, context_buf: Sequence[str], current_job: str, start_idx: int
     ) -> list[str]:
         error_lines: list[str] = []
         for i in range(start_idx, -1, -1):
@@ -173,7 +174,7 @@ class ActLogParser:
                 return True
         return False
 
-    def _extract_brief_description(self, error_lines: list[str]) -> str:
+    def _extract_brief_description(self, error_lines: Sequence[str]) -> str:
         if not error_lines:
             return ""
 

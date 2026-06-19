@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from actions_toolkit.dtos.ephemeral_dtos import (
     GitWorktreeConverterRequest,
     GitWorktreeConverterResponse,
