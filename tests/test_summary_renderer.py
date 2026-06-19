@@ -68,6 +68,22 @@ def test_render_no_jobs() -> None:
     assert "(none)" in response.output  # for both step failures and error details
 
 
+def test_render_unknown_status() -> None:
+    """Verify UNKNOWN job status rendering."""
+    renderer = SummaryRenderer()
+    response = renderer.execute(
+        SummaryRendererRequest(
+            jobs=[JobResult(name="CI", status="UNKNOWN")],
+            step_failures=[],
+            errors=[],
+            detailed=False,
+            color_enabled=False,
+        )
+    )
+    assert "? UNKNOWN" in response.output
+    assert response.exit_code == 0
+
+
 def test_render_with_colors() -> None:
     """Verify ANSI codes are present when colors are enabled."""
     renderer = SummaryRenderer()

@@ -60,7 +60,13 @@ class FakeSubprocess:
         self.commands: list[list[str]] = []
         self._rsync_available = rsync_available
 
-    def run(self, cmd, *, check=True, capture_output=False):
+    def run(
+        self,
+        cmd: list[str],
+        *,
+        check: bool = True,
+        capture_output: bool = False,
+    ) -> None:
         self.commands.append(list(cmd))
 
     def which(self, name: str) -> str | None:

@@ -14,7 +14,7 @@ class FakeFileSystem:
     ) -> None:
         self._files: set[str] = files or set()
         self._dirs: set[str] = dirs or set()
-        self._unlinked: list[str] = []
+        self.unlinked: list[str] = []
 
     def exists(self, path: str) -> bool:
         return path in self._files or path in self._dirs
@@ -26,7 +26,7 @@ class FakeFileSystem:
         return path in self._dirs
 
     def unlink(self, path: str) -> None:
-        self._unlinked.append(path)
+        self.unlinked.append(path)
         self._files.discard(path)
 
     def make_temp_dir(self, prefix: str) -> str:
@@ -78,7 +78,7 @@ def test_worktree_conversion() -> None:
     assert response.repo_path == "/tmp/repo"
 
     # .git file should have been unlinked
-    assert "/tmp/repo/.git" in fs._unlinked
+    assert "/tmp/repo/.git" in fs.unlinked
 
     # Three git commands should have been run
     assert len(sp.commands) == 3
@@ -105,7 +105,7 @@ def test_no_conversion_when_git_is_dir() -> None:
 
     assert response.converted is False
     assert response.repo_path == "/tmp/repo"
-    assert len(fs._unlinked) == 0
+    assert len(fs.unlinked) == 0
     assert len(sp.commands) == 0
 
 

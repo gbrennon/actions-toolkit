@@ -40,3 +40,15 @@ def test_custom_patterns() -> None:
     )
     assert len(response.errors) == 1
     assert "custom problem here" in response.errors[0]
+
+
+def test_skips_empty_and_whitespace_lines() -> None:
+    """Verify empty and whitespace-only lines are skipped."""
+    scanner = ErrorScanner()
+    response = scanner.execute(
+        ErrorScannerRequest(
+            log_lines=["", "   ", "[CI] | Unable to clone repo"],
+        )
+    )
+    assert len(response.errors) == 1
+    assert "Unable to clone" in response.errors[0]
