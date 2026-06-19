@@ -1,8 +1,12 @@
 import subprocess
 from pathlib import Path
 
+import pytest
 
-def git_repo(path: Path) -> Path:
+
+@pytest.fixture
+def git_repo(tmp_path: Path) -> Path:
+    path = tmp_path / "repo"
     path.mkdir(parents=True, exist_ok=True)
     subprocess.run(["git", "init", str(path)], check=True, capture_output=True)
     subprocess.run(

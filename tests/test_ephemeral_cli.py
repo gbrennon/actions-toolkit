@@ -1,37 +1,9 @@
 """Integration tests for EphemeralCli using real git repos in /tmp/."""
 
 import os
-import subprocess
 from pathlib import Path
 
 from actions_toolkit.presentation.ephemeral_cli import EphemeralCli
-
-
-def git_repo(path: Path) -> Path:
-    path.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["git", "init", str(path)], check=True, capture_output=True)
-    subprocess.run(
-        ["git", "-C", str(path), "config", "user.email", "test@test.com"],
-        check=True,
-        capture_output=True,
-    )
-    subprocess.run(
-        ["git", "-C", str(path), "config", "user.name", "Test"],
-        check=True,
-        capture_output=True,
-    )
-    (path / "README.md").write_text("# test")
-    subprocess.run(
-        ["git", "-C", str(path), "add", "-A"],
-        check=True,
-        capture_output=True,
-    )
-    subprocess.run(
-        ["git", "-C", str(path), "commit", "-m", "init"],
-        check=True,
-        capture_output=True,
-    )
-    return path
 
 
 def test_ephemeral_missing_source_repo(capsys) -> None:
@@ -144,8 +116,8 @@ def test_ephemeral_invalid_container_engine_through_execute(capsys) -> None:
     assert "invalid choice" in captured.err
 
 
-def test_ephemeral_full_execute_flow(tmp_path: Path, capsys) -> None:
-    repo = git_repo(tmp_path / "source-repo")
+def test_ephemeral_full_execute_flow(git_repo: Path, capsys) -> None:
+    repo = git_repo
 
     saved_path = os.environ.get("PATH", "")
     os.environ["PATH"] = "/tmp"
