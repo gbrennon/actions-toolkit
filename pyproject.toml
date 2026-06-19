@@ -40,56 +40,7 @@ addopts = "-v --cov=actions_toolkit --cov-report=term-missing --cov-fail-under=9
 testpaths = ["tests"]
 
 [tool.pyright]
-strict = true
 typeCheckingMode = "strict"
-reportMissingTypeStubs = true
-reportUnboundVariable = true
-reportGeneralTypeIssues = true
-reportOptionalMemberAccess = true
-reportOptionalSubscript = true
-reportOptionalOperand = true
-reportOptionalContextManager = true
-reportUntypedBaseClass = true
-reportUntypedClassDecorator = true
-reportUntypedNamespaceObject = true
-reportUntypedFunctionDecorator = true
-reportUntypedPropertyDecorator = true
-reportUntypedClassVariable = true
-reportInconsistentConstructor = true
-reportIncompatibleMethodOverride = true
-reportIncompatibleVariableOverride = true
-reportIncompatibleReturnValue = true
-reportIncompatibleReturnType = true
-reportIncompatibleCall = true
-reportIncompatibleArgument = true
-reportIncompatibleAssignment = true
-reportIncompatibleMember = true
-reportIncompatibleIndexer = true
-reportIncompatibleProperty = true
-reportIncompatibleAttribute = true
-reportIncompatiblyUninheritableType = true
-reportInaccurateReturnType = true
-reportInvalidTypeArguments = true
-reportInvalidTypeFormInIndex = true
-reportInvalidStringEscapeSequence = true
-reportInvalidStubStatement = true
-reportInvalidCast = true
-reportUnusedImport = true
-reportUnusedClass = true
-reportUnusedFunction = true
-reportUnusedVariable = true
-reportDuplicateImport = true
-reportCallInDefaultInitializer = true
-reportPrivateImportUsage = true
-reportPrivateUsage = true
-reportConstantRedefinition = true
-reportDeprecated = true
-reportUnnecessaryComparison = true
-reportUnnecessaryContains = true
-reportUnnecessaryIsInstance = true
-
-defaultIgnoreComment = true
-includeFileExtensions = [".py", ".pyi"]
 
 [tool.pre-commit]
 repos = [
