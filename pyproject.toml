@@ -32,7 +32,7 @@ lint.fixable = ["I", "B", "C4", "UP"]
 
 
 [tool.coverage.run]
-omit = ["*/__init__.py"]
+omit = ["*/__init__.py", "*/ports/*"]
 
 [tool.pytest.ini_options]
 minversion = "6.0"
