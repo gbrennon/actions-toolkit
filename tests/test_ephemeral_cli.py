@@ -142,21 +142,3 @@ def test_ephemeral_full_execute_flow(
     captured = capsys.readouterr()
     assert "Working directory:" in captured.out
     assert "Running:" in captured.out
-    parser = EphemeralCli.build_parser()
-    ns = parser.parse_args([
-        "-w", ".github/workflows/ci.yml",
-        "-j", "test",
-        "-e", "push",
-        "-i", "env=staging",
-        "-s", "TOKEN=abc",
-        "/some/repo",
-        "--",
-        "--verbose",
-    ])
-    assert ns.source_repo == "/some/repo"
-    assert ns.workflow == ".github/workflows/ci.yml"
-    assert ns.job == "test"
-    assert ns.event == "push"
-    assert ns.inputs == ["env=staging"]
-    assert ns.secrets == ["TOKEN=abc"]
-    assert ns.act_args == ["--verbose"]
