@@ -91,16 +91,23 @@ def test_build_parser_defaults() -> None:
 
 def test_build_parser_with_all_flags() -> None:
     parser = EphemeralCli.build_parser()
-    ns = parser.parse_args([
-        "-w", ".github/workflows/ci.yml",
-        "-j", "test",
-        "-e", "push",
-        "-i", "env=staging",
-        "-s", "TOKEN=abc",
-        "/some/repo",
-        "--",
-        "--verbose",
-    ])
+    ns = parser.parse_args(
+        [
+            "-w",
+            ".github/workflows/ci.yml",
+            "-j",
+            "test",
+            "-e",
+            "push",
+            "-i",
+            "env=staging",
+            "-s",
+            "TOKEN=abc",
+            "/some/repo",
+            "--",
+            "--verbose",
+        ]
+    )
     assert ns.source_repo == "/some/repo"
     assert ns.workflow == ".github/workflows/ci.yml"
     assert ns.job == "test"
@@ -110,7 +117,9 @@ def test_build_parser_with_all_flags() -> None:
     assert ns.act_args == ["--verbose"]
 
 
-def test_ephemeral_invalid_container_engine_through_execute(capsys) -> None:
+def test_ephemeral_invalid_container_engine_through_execute(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     try:
         EphemeralCli.execute(["-c", "containerd", "/tmp/some-path"])
     except SystemExit as e:
