@@ -18,15 +18,15 @@ from actions_toolkit.services.git_worktree_converter import GitWorktreeConverter
 
 class EphemeralCli:
     @staticmethod
-    def _default_container_engine() -> str:
+    def default_container_engine() -> str:
         return os.environ.get("ACT_CONTAINER_ENGINE", "podman")
 
     @staticmethod
-    def _preserve_default() -> bool:
+    def preserve_default() -> bool:
         return os.environ.get("CLEANUP_ON_EXIT", "true").lower() != "true"
 
     @staticmethod
-    def _container_socket(engine: str) -> str:
+    def container_socket(engine: str) -> str:
         if engine == "podman":
             return os.environ.get(
                 "PODMAN_SOCK",
@@ -87,14 +87,14 @@ class EphemeralCli:
             "-c",
             "--container",
             metavar="ENGINE",
-            default=EphemeralCli._default_container_engine(),
+            default=EphemeralCli.default_container_engine(),
             choices=["podman", "docker"],
             help="Container engine: podman|docker (default: podman)",
         )
         parser.add_argument(
             "--no-cleanup",
             action="store_true",
-            default=EphemeralCli._preserve_default(),
+            default=EphemeralCli.preserve_default(),
             help="Preserve temp directory after execution",
         )
         parser.add_argument(
@@ -136,7 +136,7 @@ class EphemeralCli:
         source_path = source_path.resolve()
 
         try:
-            container_socket = EphemeralCli._container_socket(parsed.container)
+            container_socket = EphemeralCli.container_socket(parsed.container)
         except ValueError as exc:
             print(f"error: {exc}", file=sys.stderr)
             sys.exit(1)

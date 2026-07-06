@@ -41,33 +41,33 @@ def test_ephemeral_not_a_git_repo(tmp_path: Path, capsys) -> None:
 
 def test_ephemeral_default_container_engine_env() -> None:
     os.environ.pop("ACT_CONTAINER_ENGINE", None)
-    assert EphemeralCli._default_container_engine() == "podman"
+    assert EphemeralCli.default_container_engine() == "podman"
 
     os.environ["ACT_CONTAINER_ENGINE"] = "docker"
-    assert EphemeralCli._default_container_engine() == "docker"
+    assert EphemeralCli.default_container_engine() == "docker"
     del os.environ["ACT_CONTAINER_ENGINE"]
 
 
 def test_ephemeral_preserve_default_env() -> None:
     os.environ.pop("CLEANUP_ON_EXIT", None)
-    assert EphemeralCli._preserve_default() is False
+    assert EphemeralCli.preserve_default() is False
 
     os.environ["CLEANUP_ON_EXIT"] = "false"
-    assert EphemeralCli._preserve_default() is True
+    assert EphemeralCli.preserve_default() is True
     del os.environ["CLEANUP_ON_EXIT"]
 
 
 def test_ephemeral_container_socket() -> None:
-    sock = EphemeralCli._container_socket("podman")
+    sock = EphemeralCli.container_socket("podman")
     assert sock.startswith("unix://")
 
-    sock = EphemeralCli._container_socket("docker")
+    sock = EphemeralCli.container_socket("docker")
     assert sock.startswith("unix://")
 
 
 def test_ephemeral_unknown_container_engine() -> None:
     try:
-        EphemeralCli._container_socket("containerd")
+        EphemeralCli.container_socket("containerd")
     except ValueError as e:
         assert "containerd" in str(e)
 
