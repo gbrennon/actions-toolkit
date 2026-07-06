@@ -103,10 +103,12 @@ def test_multiple_failures() -> None:
 def test_buffer_overflow() -> None:
     """Verify context buffer overflow handling (>40 lines before failure)."""
     lines = _make_buf_lines(50, "CI")
-    lines.extend([
-        '[CI]   ❌  Failure - Main Run [1.0s]',
-        '[CI]   | exitcode \'1\'',
-    ])
+    lines.extend(
+        [
+            "[CI]   ❌  Failure - Main Run [1.0s]",
+            "[CI]   | exitcode '1'",
+        ]
+    )
     parser = ActLogParser()
     response = parser.execute(ActLogParserRequest(log_lines=lines))
 

@@ -98,11 +98,10 @@ def test_summary_with_output_file(tmp_path: Path) -> None:
 
 
 def test_summary_cli_main_block(tmp_path: Path) -> None:
-    import subprocess
     log_file = tmp_path / "act.log"
     log_file.write_text(SAMPLE_LOG)
     result = subprocess.run(
-        ["python", "-m", "actions_toolkit.presentation.summary_cli", str(log_file)],
+        [sys.executable, "-m", "actions_toolkit.presentation.summary_cli", str(log_file)],
         capture_output=True,
         text=True,
     )
@@ -117,7 +116,7 @@ class _StringIO:
 
     def read(self, size: int = -1) -> str:
         if size == -1:
-            remaining = self._content[self._pos:]
+            remaining = self._content[self._pos :]
             self._pos = len(self._content)
             return remaining
         result = self._content[self._pos : self._pos + size]
