@@ -116,11 +116,15 @@ def test_ephemeral_invalid_container_engine_through_execute(capsys) -> None:
     assert "invalid choice" in captured.err
 
 
-def test_ephemeral_full_execute_flow(git_repo: Path, capsys) -> None:
+def test_ephemeral_full_execute_flow(
+    git_repo: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     repo = git_repo
 
+    empty_bin = tmp_path / "empty-bin"
+    empty_bin.mkdir()
     saved_path = os.environ.get("PATH", "")
-    os.environ["PATH"] = "/tmp"
+    os.environ["PATH"] = str(empty_bin)
 
     try:
         EphemeralCli.execute([str(repo)])
