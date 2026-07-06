@@ -1,13 +1,21 @@
 [project]
 name = "actions-toolkit"
 version = "0.1.0"
-description = "Add your description here"
+description = "Local Actions workflow runner with ephemeral repositories and actionable failure summaries"
 readme = "README.md"
 authors = [
     { name = "Glauber Brennon", email = "glauberbrennon@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = []
+keywords = ["github-actions", "act", "ci", "local-development", "pr-review"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Testing",
+]
 
 [project.scripts]
 actions-toolkit = "actions_toolkit:main"
@@ -15,3 +23,58 @@ actions-toolkit = "actions_toolkit:main"
 [build-system]
 requires = ["uv_build>=0.9.18,<0.10.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.7.1",
+    "pyright>=1.1.390",
+    "pre-commit>=4.0.0",
+    "pytest-mock>=3.15.1",
+]
+
+[tool.ruff]
+line-length = 90
+lint.select = ["E", "F", "I", "B", "C4", "UP"]
+lint.fixable = ["I", "B", "C4", "UP"]
+
+
+[tool.coverage.run]
+omit = ["*/__init__.py", "*/ports/*", "*/__main__.py"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-v --cov=actions_toolkit --cov-report=term-missing --cov-fail-under=90"
+testpaths = ["tests"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+
+# [tool.pre-commit]
+# repos = [{
+#       "repo" = "local",
+#       "hooks" = [
+#         {
+#           "id" = "ruff",
+#           "name" = "ruff",
+#           "entry" = "ruff check",
+#           "language" = "system",
+#           "types" = ["python"],
+#           "args" = ["--fix", "--show-fixes"]
+#         }, {
+#           "id" = "ruff-format",
+#           "name" = "ruff-format",
+#           "entry" = "ruff format",
+#           "language" = "system",
+#           "types" = ["python"]
+#         }
+#       ]
+# }]
+#
+# The pre-push hooks should be in the git hooks directory, not in pyproject.toml
+# pre-push commands:
+#   - pytest --cov=actions_toolkit --cov-report=term-missing --cov-fail-under=90 -v
+#   - pyright
+#   - ruff check
+#   - ruff format --check
