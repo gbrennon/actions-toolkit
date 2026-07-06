@@ -1,7 +1,10 @@
 """Integration tests for SummaryCli using real files and stdin."""
 
+import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 from actions_toolkit.presentation.summary_cli import SummaryCli
 
@@ -36,7 +39,7 @@ def test_summary_from_file(tmp_path: Path) -> None:
         assert e.code == 1
 
 
-def test_summary_from_stdin(capsys) -> None:
+def test_summary_from_stdin(capsys: pytest.CaptureFixture[str]) -> None:
     saved_stdin = sys.stdin
     sys.stdin = _StringIO(SAMPLE_LOG)
 
@@ -53,7 +56,7 @@ def test_summary_from_stdin(capsys) -> None:
     assert "PASSED" in captured.out
 
 
-def test_summary_file_not_found(capsys) -> None:
+def test_summary_file_not_found(capsys: pytest.CaptureFixture[str]) -> None:
     try:
         SummaryCli.execute(["/tmp/nonexistent-act-log.log"])
     except SystemExit as e:
@@ -63,7 +66,9 @@ def test_summary_file_not_found(capsys) -> None:
     assert "Error: file not found" in captured.err
 
 
-def test_summary_with_detailed(capsys, tmp_path: Path) -> None:
+def test_summary_with_detailed(
+    capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
     log_file = tmp_path / "act.log"
     log_file.write_text(SAMPLE_LOG)
 

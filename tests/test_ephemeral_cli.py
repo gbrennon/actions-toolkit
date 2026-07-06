@@ -3,10 +3,12 @@
 import os
 from pathlib import Path
 
+import pytest
+
 from actions_toolkit.presentation.ephemeral_cli import EphemeralCli
 
 
-def test_ephemeral_missing_source_repo(capsys) -> None:
+def test_ephemeral_missing_source_repo(capsys: pytest.CaptureFixture[str]) -> None:
     try:
         EphemeralCli.execute([])
     except SystemExit as e:
@@ -16,7 +18,7 @@ def test_ephemeral_missing_source_repo(capsys) -> None:
     assert "required" in captured.err or "required" in captured.out
 
 
-def test_ephemeral_path_not_found(capsys) -> None:
+def test_ephemeral_path_not_found(capsys: pytest.CaptureFixture[str]) -> None:
     try:
         EphemeralCli.execute(["/tmp/nonexistent-repo-12345"])
     except SystemExit as e:
@@ -26,7 +28,9 @@ def test_ephemeral_path_not_found(capsys) -> None:
     assert "does not exist" in captured.err
 
 
-def test_ephemeral_not_a_git_repo(tmp_path: Path, capsys) -> None:
+def test_ephemeral_not_a_git_repo(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     non_repo = tmp_path / "not-a-repo"
     non_repo.mkdir()
 
