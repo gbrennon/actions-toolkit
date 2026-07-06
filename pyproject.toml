@@ -1,7 +1,7 @@
 [project]
 name = "actions-toolkit"
 version = "0.1.0"
-description = "Local GitHub Actions workflow runner with ephemeral repositories and actionable failure summaries"
+description = "Local Actions workflow runner with ephemeral repositories and actionable failure summaries"
 readme = "README.md"
 authors = [
     { name = "Glauber Brennon", email = "glauberbrennon@gmail.com" }
@@ -31,6 +31,7 @@ dev = [
     "ruff>=0.7.1",
     "pyright>=1.1.390",
     "pre-commit>=4.0.0",
+    "pytest-mock>=3.15.1",
 ]
 
 [tool.ruff]
@@ -40,7 +41,7 @@ lint.fixable = ["I", "B", "C4", "UP"]
 
 
 [tool.coverage.run]
-omit = ["*/__init__.py", "*/ports/*"]
+omit = ["*/__init__.py", "*/ports/*", "*/__main__.py"]
 
 [tool.pytest.ini_options]
 minversion = "6.0"
@@ -50,10 +51,27 @@ testpaths = ["tests"]
 [tool.pyright]
 typeCheckingMode = "strict"
 
-[tool.pre-commit]
-repos = [
-    { "repo" = "local", "hooks" = [ { "id" = "ruff", "name" = "ruff", "entry" = "ruff check", "language" = "system", "types" = ["python"], "args" = ["--fix", "--show-fixes"] }, { "id" = "ruff-format", "name" = "ruff-format", "entry" = "ruff format", "language" = "system", "types" = ["python"] } ] } ]
-
+# [tool.pre-commit]
+# repos = [{
+#       "repo" = "local",
+#       "hooks" = [
+#         {
+#           "id" = "ruff",
+#           "name" = "ruff",
+#           "entry" = "ruff check",
+#           "language" = "system",
+#           "types" = ["python"],
+#           "args" = ["--fix", "--show-fixes"]
+#         }, {
+#           "id" = "ruff-format",
+#           "name" = "ruff-format",
+#           "entry" = "ruff format",
+#           "language" = "system",
+#           "types" = ["python"]
+#         }
+#       ]
+# }]
+#
 # The pre-push hooks should be in the git hooks directory, not in pyproject.toml
 # pre-push commands:
 #   - pytest --cov=actions_toolkit --cov-report=term-missing --cov-fail-under=90 -v
